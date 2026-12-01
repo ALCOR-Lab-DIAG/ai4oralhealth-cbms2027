@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Oral Health · Special Track · IEEE CBMS 2027</title>
+<meta name="description" content="Special Track on Artificial Intelligence for Oral Health at the 40th IEEE International Symposium on Computer-Based Medical Systems (CBMS 2027), Rome, Italy, 23–25 June 2027.">
+<meta property="og:title" content="Artificial Intelligence for Oral Health · IEEE CBMS 2027 Special Track">
+<meta property="og:description" content="Call for Papers · Rome, Italy · 23–25 June 2027 · Paper submission: 20 January 2027">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#173f39">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173f39'/%3E%3Cpath d='M32 15c-4-3-12-5-16 1-3 5-1 12 1 17 2 4 2 9 3 14 1 4 2 8 5 8 3 0 3-7 4-11 1-2 2-3 3-3s2 1 3 3c1 4 1 11 4 11 3 0 4-4 5-8 1-5 1-10 3-14 2-5 4-12 1-17-4-6-12-4-16-1z' fill='none' stroke='%23e9d9c4' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5ede4;
+    --paper-2: #ede3d7;
+    --surface: #fdfaf6;
+    --text: #1d2c2a;
+    --muted: #5c6b67;
+    --faint: #8d9893;
+    --line: #e4d9cc;
+    --line-strong: #d1c4b3;
+    --accent: #2f6560;
+    --accent-soft: #e1eae5;
+    --bronze: #9c5e2c;
+    --bronze-soft: #f1e2d1;
+    --gold: #d8a774;
+    --deep: #173f39;
+    --deep-2: #1f4b44;
+    --hero: #0e2423;
+    --hero-accent: #9fcabf;
+    --on-deep: #f5eee5;
+    --on-deep-muted: #bccdc7;
+    --shadow: 0 1px 2px rgba(35,62,58,.05), 0 8px 24px -12px rgba(35,62,58,.16);
+    --shadow-lg: 0 2px 4px rgba(35,62,58,.05), 0 28px 56px -28px rgba(35,62,58,.32);
+    --radius: 18px;
+    --maxw: 1160px;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #111a19; --paper-2: #16211f; --surface: #1a2725;
+      --text: #efe7dd; --muted: #a9b7b1; --faint: #7c8b86;
+      --line: #283734; --line-strong: #344541;
+      --accent: #8cc0b5; --accent-soft: #1e3431;
+      --bronze: #dba878; --bronze-soft: #2c2219; --gold: #dba878;
+      --deep: #0c1615; --deep-2: #14211f;
+      --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px -12px rgba(0,0,0,.5);
+      --shadow-lg: 0 2px 4px rgba(0,0,0,.2), 0 24px 48px -24px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #111a19; --paper-2: #16211f; --surface: #1a2725;
+    --text: #efe7dd; --muted: #a9b7b1; --faint: #7c8b86;
+    --line: #283734; --line-strong: #344541;
+    --accent: #8cc0b5; --accent-soft: #1e3431;
+    --bronze: #dba878; --bronze-soft: #2c2219; --gold: #dba878;
+    --deep: #0c1615; --deep-2: #14211f;
+    --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px -12px rgba(0,0,0,.5);
+    --shadow-lg: 0 2px 4px rgba(0,0,0,.2), 0 24px 48px -24px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--text);
+    font: 16.5px/1.7 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+  h1, h2 { font-variation-settings: "opsz" 144; }
+  /* smaller headings: let Fraunces pick its text optical size (sturdier, wider) */
+  h3, h4 { font-optical-sizing: auto; letter-spacing: 0; line-height: 1.25; }
+  .mp-head h3, .clinical h3, .journal h3 { font-variation-settings: "opsz" 144; letter-spacing: -.01em; line-height: 1.12; }
+  p { margin: 0 0 1em; }
+  em { font-style: normal; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- top bar ---------- */
+  .topbar { background: var(--hero); color: var(--on-deep-muted); font-size: 12.5px; letter-spacing: .02em; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 38px; flex-wrap: wrap; }
+  .topbar a { color: var(--on-deep); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .topbar a:hover { color: #fff; }
+  .topbar .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 10px; vertical-align: middle; }
+
+  /* ---------- nav ---------- */
+  nav.site {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .25s, background .3s;
+  }
+  nav.site.scrolled { border-bottom-color: var(--line); }
+  nav.site:not(.scrolled) { background: var(--hero); }
+  nav.site:not(.scrolled) .brand { color: var(--on-deep); }
+  nav.site:not(.scrolled) .brand .bt span { color: var(--on-deep-muted); }
+  nav.site:not(.scrolled) .brand .mark { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  nav.site:not(.scrolled) li a { color: var(--on-deep-muted); }
+  nav.site:not(.scrolled) li a:hover, nav.site:not(.scrolled) li a.active { color: var(--on-deep); background: rgba(255,255,255,.08); box-shadow: none; }
+  nav.site:not(.scrolled) .cta { background: var(--on-deep); color: var(--hero); }
+  nav.site .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--deep); display: grid; place-items: center; flex: none; }
+  .brand .mark svg { width: 20px; height: 20px; }
+  .brand .bt { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand .bt b { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+  .brand .bt span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  nav.site ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  nav.site ul::-webkit-scrollbar { display: none; }
+  nav.site li a {
+    display: block; padding: 8px 12px; border-radius: 999px; color: var(--muted);
+    text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; transition: color .2s, background .2s;
+  }
+  nav.site li a:hover { color: var(--text); background: var(--paper-2); }
+  nav.site li a.active { color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  nav.site .cta {
+    flex: none; padding: 9px 18px; border-radius: 999px; background: var(--deep); color: var(--on-deep);
+    font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  nav.site .cta:hover { background: var(--deep-2); }
+
+  /* ---------- hero: banner behind the title ---------- */
+  header.hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: min(26vw, 760px); display: flex; align-items: center;
+    padding: 44px 0 92px; background: var(--hero); color: var(--on-deep);
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: -2; }
+  /* Banner fills the hero height, anchored right. On wide screens the dark empty
+     left part of the banner simply continues into the hero colour. */
+  .hero-bg img {
+    position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; display: block;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 14%);
+  }
+  .hero-veil {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg,
+        rgba(14,36,35,.88) 0%,
+        rgba(14,36,35,.72) 30%,
+        rgba(14,36,35,.28) 46%,
+        transparent 60%),
+      linear-gradient(180deg, rgba(14,36,35,.35) 0%, transparent 22%);
+  }
+  .hero-inner { width: 100%; }
+  .hero-copy { max-width: min(560px, 36vw); }
+  @media (min-width: 861px) { header.hero h1 { white-space: nowrap; } }
+  header.hero .eyebrow { color: var(--gold); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .16em;
+    text-transform: uppercase; font-weight: 700; color: var(--bronze); margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  header.hero h1 { font-size: clamp(40px, 3.9vw, 72px); font-weight: 350; letter-spacing: -.025em; line-height: 1.02; }
+  header.hero h1 em { font-weight: 300; color: var(--hero-accent); }
+  header.hero h1 em { display: block; }
+  header.hero .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--on-deep-muted); margin: 16px 0 0; font-weight: 500; letter-spacing: -.005em; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 15px; color: var(--on-deep-muted); font-weight: 500; }
+  .meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+  .meta-row svg { width: 17px; height: 17px; color: var(--gold); flex: none; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s;
+  }
+  .btn svg { width: 16px; height: 16px; transition: transform .2s; }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn.primary { background: var(--deep); color: var(--on-deep); box-shadow: var(--shadow); }
+  .btn.primary:hover { background: var(--deep-2); }
+  .btn.ghost { color: var(--text); background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: inset 0 0 0 1px var(--line-strong); backdrop-filter: blur(6px); }
+  .btn.ghost:hover { background: var(--surface); }
+  header.hero .btn.primary { background: var(--on-deep); color: var(--hero); }
+  header.hero .btn.primary:hover { background: #fff; }
+  header.hero .btn.ghost { color: var(--on-deep); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+  header.hero .btn.ghost:hover { background: rgba(255,255,255,.12); }
+
+  /* key dates card, overlapping the bottom of the hero */
+  .keybar { position: relative; z-index: 2; margin-top: -56px; }
+  .keycard {
+    display: grid; grid-template-columns: 280px minmax(0, 1fr);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .countdown { padding: 28px 30px; border-right: 1px solid var(--line); position: relative; }
+  .countdown::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--bronze)); }
+  .countdown .k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .countdown .big { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 4px; }
+  .countdown .big b { font-family: var(--serif); font-size: 64px; font-weight: 300; line-height: 1; letter-spacing: -.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
+  .countdown .big span { color: var(--muted); font-size: 14.5px; }
+  .countdown .when { font-weight: 600; font-size: 16px; }
+  .countdown .aoe { color: var(--faint); font-size: 12.5px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { padding: 30px 32px 22px; }
+  .timeline .fine { margin: 22px 0 0; font-size: 13px; }
+  .timeline ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .timeline ol::before { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; height: 1px; background: var(--line-strong); }
+  .timeline li { position: relative; padding-top: 30px; padding-right: 12px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+  }
+  .timeline li.next::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  .timeline li.past { opacity: .5; }
+  .timeline li.past::before { background: var(--line-strong); }
+  .timeline li.conf::before { background: var(--bronze); border-color: var(--bronze); }
+  .timeline .d { white-space: nowrap; font-family: var(--serif); font-size: 18px; font-weight: 400; line-height: 1.2; }
+  .timeline .l { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0 0; }
+  .sec-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-bottom: 44px; align-items: start; }
+  .sec-num { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze); font-weight: 700; padding-top: 14px; display: flex; gap: 12px; align-items: center; }
+  .sec-num::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); max-width: 60px; }
+  section h2 { font-size: clamp(34px, 4.4vw, 54px); font-weight: 350; letter-spacing: -.02em; }
+  section h2 em { font-style: normal; color: var(--accent); font-weight: 300; }
+  .sec-head .lead { font-size: 19px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; max-width: 62ch; }
+  .indent { margin-left: 260px; }
+  h3.sub-h { font-size: 26px; font-weight: 400; margin: 64px 0 8px; }
+  .sub-intro { color: var(--muted); margin-bottom: 24px; max-width: 70ch; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .about-grid p { margin: 0; }
+  .about-grid p { color: var(--text); }
+  .pull {
+    font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); font-weight: 400; line-height: 1.4;
+    letter-spacing: -.01em; margin: 0; padding-left: 24px; border-left: 2px solid var(--bronze);
+  }
+  .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+  .goal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .goal .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--bronze-soft); color: var(--bronze); font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+  .goal p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+
+  /* topic cards */
+  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .topic { background: var(--surface); padding: 22px 24px; position: relative; transition: background .25s; }
+  .topic:hover { background: color-mix(in srgb, var(--surface) 70%, var(--accent-soft)); }
+  .topic .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 22px; }
+  .topic .ic svg { width: 24px; height: 24px; }
+  .topic .idx { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--bronze); margin-bottom: 8px; }
+  .topic .area { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--bronze); }
+  .topic h4 { font-size: 19px; margin: 0 0 8px; font-weight: 500; }
+  .topic p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.55; }
+
+  .methods-panel { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 44px; box-shadow: var(--shadow); }
+  .mp-head { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: center; margin-bottom: 32px; }
+  .mp-head .badge-a { grid-column: 1 / -1; justify-self: start; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; margin-bottom: 16px; }
+  .mp-head h3 { grid-column: 1 / -1; font-size: clamp(28px, 3vw, 38px); font-weight: 350; }
+  .mp-head h3 em { color: var(--accent); }
+  .mp-head p { grid-column: 1 / -1; color: var(--muted); margin: 10px 0 0; max-width: 70ch; }
+  .methods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .method { border-top: 2px solid var(--accent); padding-top: 16px; }
+  .method h4 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+  .method p { color: var(--muted); font-size: 14.5px; margin: 0; line-height: 1.6; }
+
+  /* clinical relevance panel */
+  .clinical {
+    margin-top: 24px; background: var(--deep); color: var(--on-deep); border-radius: 26px;
+    padding: 56px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 56px;
+    position: relative; overflow: hidden;
+  }
+  .clinical::before {
+    content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(216,167,116,.18), transparent 65%);
+  }
+  .clinical .badge { display: inline-block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--gold); border: 1px solid rgba(216,167,116,.4); border-radius: 999px; padding: 6px 12px; }
+  .clinical h3 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 300; margin: 22px 0 16px; color: #fff; }
+  .clinical h3 em { font-style: normal; color: var(--gold); }
+  .clinical > div > p { color: var(--on-deep-muted); margin: 0; }
+  .clinical ol { list-style: none; margin: 0; padding: 0; counter-reset: c; position: relative; }
+  .clinical li { counter-increment: c; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 15.5px; }
+  .clinical li:first-child { padding-top: 0; }
+  .clinical li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .clinical li::before { content: counter(c, decimal-leading-zero); font-family: var(--serif); font-style: normal; color: var(--gold); font-size: 18px; line-height: 1.5; }
+  .clinical li b { color: #fff; font-weight: 600; }
+
+  /* submission */
+  .sub-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .checks li:last-child { border-bottom: 0; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 18px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232f6560' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-7'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+  .howto { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; align-self: start; }
+  .howto h3 { font-size: 24px; font-weight: 400; margin-bottom: 18px; }
+  .steps { list-style: none; margin: 0 0 24px; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 8px 0; font-size: 15.5px; }
+  .steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--deep); color: var(--on-deep); font-size: 13px; font-weight: 700; margin-top: 1px; }
+  .status {
+    display: flex; gap: 12px; align-items: flex-start; background: var(--bronze-soft); border-radius: 12px; padding: 14px 16px; font-size: 14.5px;
+  }
+  .status .pulse { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--bronze); margin-top: 8px; box-shadow: 0 0 0 0 color-mix(in srgb, var(--bronze) 60%, transparent); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  .pill { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .pill.b { background: var(--bronze-soft); color: var(--bronze); }
+  .fine { font-size: 14px; color: var(--muted); margin-top: 20px; }
+
+  /* journal */
+  .journal {
+    display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center;
+    background: linear-gradient(135deg, var(--bronze-soft), color-mix(in srgb, var(--bronze-soft) 40%, var(--surface)));
+    border: 1px solid color-mix(in srgb, var(--bronze) 25%, var(--line)); border-radius: 26px; padding: 44px;
+  }
+  .journal .seal {
+    width: 112px; height: 112px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--bronze) 50%, transparent);
+    display: grid; place-items: center; color: var(--bronze); position: relative;
+  }
+  .journal .seal svg { width: 40px; height: 40px; }
+  .journal .seal::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--bronze) 40%, transparent); }
+  .journal h3 { font-size: 30px; font-weight: 350; margin: 10px 0 12px; }
+  .journal p { margin: 0; max-width: 68ch; }
+
+  /* people */
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .person { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; }
+  .person:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--on-deep);
+    background: linear-gradient(135deg, var(--deep), #4c7c76); margin-bottom: 22px; letter-spacing: .02em;
+  }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .person .name { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.15; }
+  .person .role { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin: 10px 0 4px; }
+  .person .aff { color: var(--muted); font-size: 14px; line-height: 1.5; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .person p { font-size: 14.5px; line-height: 1.65; margin: 0; color: var(--text); }
+
+  .pc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+  .pc li { padding: 18px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .pc li b { font-family: var(--serif); font-weight: 400; font-size: 19px; display: block; }
+  .pc li span { color: var(--muted); font-size: 14px; display: block; line-height: 1.45; margin-top: 2px; }
+  .pc li i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--faint); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; flex: none; }
+
+  .contacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .contact b { font-family: var(--serif); font-weight: 400; font-size: 20px; display: block; }
+  .contact span { color: var(--muted); font-size: 13.5px; display: block; margin: 2px 0 12px; }
+  .contact code { font-family: var(--sans); font-size: 13.5px; color: var(--accent); font-weight: 600; word-break: break-all; }
+
+  /* footer */
+  footer { margin-top: 128px; background: var(--deep); color: var(--on-deep-muted); padding: 72px 0 40px; font-size: 14.5px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  footer h4 { font-family: var(--sans); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 14px; }
+  footer .ft { font-family: var(--serif); font-size: 30px; font-weight: 300; color: #fff; line-height: 1.15; margin-bottom: 14px; }
+  footer .ft em { font-style: normal; color: var(--gold); }
+  footer a { color: var(--on-deep); text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { padding: 3px 0; }
+  .foot-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .status .pulse { animation: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    nav.site .brand .bt span { display: none; }
+    nav.site .cta { display: none; }
+    .sec-head { grid-template-columns: 1fr; gap: 12px; }
+    .sec-num { padding-top: 0; }
+    .indent { margin-left: 0; }
+    .topics { grid-template-columns: repeat(2, 1fr); }
+    .methods { grid-template-columns: repeat(2, 1fr); }
+    .pc { grid-template-columns: repeat(2, 1fr); }
+    .contacts { grid-template-columns: repeat(2, 1fr); }
+    .people { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .about-grid, .sub-split, .clinical, .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+    .goals { grid-template-columns: 1fr; }
+    .timeline ol { grid-template-columns: 1fr; gap: 18px; }
+    .timeline ol::before { left: 7px; right: auto; top: 7px; bottom: 7px; width: 1px; height: auto; }
+    .timeline li { padding: 0 0 0 34px; }
+    .clinical { padding: 36px 28px; }
+    .journal { grid-template-columns: 1fr; padding: 32px 28px; gap: 20px; }
+    .journal .seal { width: 80px; height: 80px; }
+    section { padding-top: 88px; }
+    header.hero { min-height: 0; padding: 56px 0 124px; }
+    .hero-bg img { left: 0; width: 100%; object-fit: cover; object-position: 52% center; -webkit-mask-image: none; mask-image: none; }
+    .hero-veil { background: linear-gradient(180deg, rgba(14,36,35,.86) 0%, rgba(14,36,35,.72) 55%, rgba(14,36,35,.55) 100%); }
+    .hero-copy { max-width: none; }
+    .keycard { grid-template-columns: 1fr; }
+    .countdown { border-right: 0; border-bottom: 1px solid var(--line); }
+    .timeline { padding: 26px 24px 20px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    nav.site .wrap { height: 60px; gap: 14px; }
+    nav.site .brand .bt { display: none; }
+    nav.site ul { margin-left: 0; }
+    header.hero { padding-top: 44px; }
+    .topics, .pc, .contacts, .methods { grid-template-columns: 1fr; }
+    .topic { padding: 26px 22px; }
+    .countdown .big b { font-size: 56px; }
+    .topbar .tb-long { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot"></span><span class="tb-long">40th IEEE International Symposium on Computer-Based Medical Systems · </span>Rome, 23–25 June 2027</span>
+    <a href="https://2027.cbms-conference.org/" target="_blank" rel="noopener">CBMS 2027 main website <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<nav class="site" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AI for Oral Health, back to top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#e9d9c4" stroke-width="3.4" stroke-linejoin="round"><path d="M32 13c-4-3-12-5-16 1-3 5-1 12 1 17 2 4 2 9 3 14 1 4 2 8 5 8 3 0 3-7 4-11 1-2 2-3 3-3s2 1 3 3c1 4 1 11 4 11 3 0 4-4 5-8 1-5 1-10 3-14 2-5 4-12 1-17-4-6-12-4-16-1z"/></svg>
+      </span>
+      <span class="bt"><b>AI for Oral Health</b><span>IEEE CBMS 2027</span></span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#submission">Submission</a></li>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#pc">Committee</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="cta" href="#submission">Submit a paper</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============
+     The banner (assets/banner.webp, made from assets/banner_new.png) sits behind the title.
+     .hero-veil lays a semi-transparent dark wash over its left side so the title stays readable. -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/banner.webp" srcset="assets/banner-1200.webp 1200w, assets/banner.webp 1920w" sizes="100vw" alt="" fetchpriority="high">
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Special Track · IEEE CBMS 2027</span>
+      <h1>Artificial Intelligence for <em>Oral Health</em></h1>
+      <p class="sub">From Dental Imaging to Oral–Systemic Medicine</p>
+      <div class="meta-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>23–25 June 2027</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Università Campus Bio-Medico di Roma, Italy</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>In-person conference</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="#cfp">Read the Call for Papers <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#submission">How to submit</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap keybar">
+  <div class="keycard reveal" id="dates">
+    <div class="countdown" aria-label="Next deadline">
+      <div class="k" id="dl-label">Paper submission deadline</div>
+      <div class="big"><b id="dl-days">—</b><span id="dl-unit">days to go</span></div>
+      <div class="when" id="dl-date">20 January 2027</div>
+      <div class="aoe">Anywhere on Earth (AoE)</div>
+    </div>
+    <div class="timeline" aria-label="Important dates">
+      <ol>
+        <li data-date="2027-01-20"><div class="d">20 Jan 2027</div><div class="l">Paper submission</div></li>
+        <li data-date="2027-03-05"><div class="d">5 Mar 2027</div><div class="l">Notification of acceptance</div></li>
+        <li data-date="2027-03-15"><div class="d">15 Mar 2027</div><div class="l">Camera-ready</div></li>
+        <li data-date="2027-03-15"><div class="d">15 Mar 2027</div><div class="l">Early registration</div></li>
+        <li data-date="2027-06-25" class="conf"><div class="d">23–25 Jun 2027</div><div class="l">Conference in Rome</div></li>
+      </ol>
+      <p class="fine">Deadlines are the same as the main conference. Always check the <a href="https://2027.cbms-conference.org/" target="_blank" rel="noopener">CBMS 2027 website</a> for the official dates.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">01 · About</div>
+        <div>
+          <h2>AI that reaches the <em>dental chair</em></h2>
+          <p class="lead">Dentistry produces more digital data every year, yet few AI tools reach clinical practice. This Special Track asks how artificial intelligence can improve the prevention, diagnosis and treatment of oral and dental diseases, and how oral health connects to systemic health.</p>
+        </div>
+      </div>
+
+      <div class="indent">
+        <div class="about-grid reveal">
+          <p>Radiographs, cone-beam CT, intraoral scans, clinical photographs, periodontal charts, health records and omics profiles are now part of routine care. Small and heterogeneous datasets, poor transfer across centres and devices, and a lack of validated, interpretable decision support still keep most models out of the clinic.</p>
+          <p class="pull">Periodontitis has bidirectional links with diabetes and cardiovascular disease. Studying them needs models that combine dental, clinical and molecular data.</p>
+        </div>
+
+        <div class="goals reveal">
+          <div class="goal"><span class="n">1</span><p>A <b>dedicated venue</b> for the oral-health AI community within CBMS.</p></div>
+          <div class="goal"><span class="n">2</span><p><b>Connect dental imaging</b> with medical informatics, computational biology and precision medicine.</p></div>
+          <div class="goal"><span class="n">3</span><p>AI that is <b>clinically validated and trustworthy</b> for integrated oral and systemic care.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CFP ============ -->
+  <section id="cfp">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">02 · Call for Papers</div>
+        <div>
+          <h2>Topics of <em>interest</em></h2>
+          <p class="lead">We invite original, unpublished contributions on AI for oral health. Every submission should address a clearly stated oral-health problem. We welcome methodological papers, clinical application studies, and dataset and benchmark contributions.</p>
+        </div>
+      </div>
+
+      <p class="sub-intro reveal">Organised by clinical area, including but not limited to:</p>
+      <div class="topics reveal">
+        <article class="topic">
+          <span class="idx">01</span>
+          <h4>Caries, periodontal and peri-implant disease</h4>
+          <p>Detection, staging and grading of caries, periodontitis and peri-implantitis; radiographic bone-loss assessment; risk prediction and monitoring of disease progression.</p>
+        </article>
+        <article class="topic">
+          <span class="idx">02</span>
+          <h4>Oral lesions and oral cancer</h4>
+          <p>Screening and triage of oral potentially malignant disorders and oral cancer from clinical photographs and histopathology; referral support in primary care.</p>
+        </article>
+        <article class="topic">
+          <span class="idx">03</span>
+          <h4>Implant, prosthetic and restorative care</h4>
+          <p>Implant planning, generative design of restorations, computer-guided and robotic surgery, and prediction of treatment outcomes and complications.</p>
+        </article>
+        <article class="topic">
+          <span class="idx">04</span>
+          <h4>Orthodontics and craniofacial care</h4>
+          <p>Cephalometric and 3D landmark detection, analysis of intraoral scans and craniofacial structures, treatment planning and growth prediction.</p>
+        </article>
+        <article class="topic">
+          <span class="idx">05</span>
+          <h4>Oral and systemic disease</h4>
+          <p>Computational models of the links between oral diseases and diabetes, cardiovascular and other systemic conditions; microbiome and multiomics integration; biomarker discovery.</p>
+        </article>
+        <article class="topic">
+          <span class="idx">06</span>
+          <h4>Decision support in dental practice</h4>
+          <p>Precision dentistry, teledentistry, digital clinical workflows, automated reporting and patient communication, including language and vision–language models.</p>
+        </article>
+      </div>
+
+      <div class="methods-panel reveal">
+        <div class="mp-head">
+          <span class="badge-a">Methods</span>
+          <h3>Methods applied to <em>oral health</em></h3>
+          <p>Methodological work is welcome when it is motivated by an oral-health problem and evaluated on oral or dental data.</p>
+        </div>
+        <div class="methods">
+          <div class="method"><h4>Dental &amp; maxillofacial imaging</h4><p>Detection, segmentation and classification on intraoral, panoramic and cephalometric radiographs, CBCT and intraoral scans.</p></div>
+          <div class="method"><h4>Multimodal &amp; longitudinal modelling</h4><p>Fusion of imaging, clinical, microbiome and omics data; disease trajectories, treatment-response modelling and causal inference.</p></div>
+          <div class="method"><h4>Foundation models &amp; LLMs</h4><p>Dental foundation models, vision–language models, and language models for clinical text and reporting.</p></div>
+          <div class="method"><h4>Trustworthy AI</h4><p>Explainability, uncertainty quantification, fairness, robustness, and federated or privacy-preserving learning across dental centres.</p></div>
+          <div class="method"><h4>Data &amp; validation</h4><p>Datasets, benchmarks, annotation protocols, and multi-centre, external and prospective clinical validation.</p></div>
+        </div>
+      </div>
+
+      <div class="clinical reveal">
+        <div>
+          <span class="badge">Core review criterion</span>
+          <h3>Clinical <em>relevance</em></h3>
+          <p>Clinical relevance is a core review criterion for this track. Authors are encouraged to:</p>
+        </div>
+        <ol>
+          <li><span>State the <b>clinical question</b> and where in the oral-care pathway the method would be used: screening, diagnosis, treatment planning or follow-up.</span></li>
+          <li><span>Identify the <b>intended users</b>: general dentists, specialists, hygienists, physicians or patients.</span></li>
+          <li><span>Describe the <b>reference standard</b> and how the ground truth was established by clinicians.</span></li>
+          <li><span>Report <b>clinically meaningful metrics</b> and, where possible, compare with clinician performance or current practice.</span></li>
+          <li><span>Assess <b>generalisation</b> across centres, devices or populations, and discuss limitations for clinical use.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUBMISSION ============ -->
+  <section id="submission">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 · Submission</div>
+        <div>
+          <h2>How to <em>submit</em></h2>
+          <p class="lead">Papers must follow the <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener">CBMS 2027 author guidelines</a> and IEEE formatting, and are submitted through the official CBMS 2027 submission system by selecting this Special Track.</p>
+        </div>
+      </div>
+
+      <div class="sub-split">
+        <div class="reveal">
+          <h3 class="sub-h" style="margin-top:0">Review and publication</h3>
+          <ul class="checks">
+            <li>Submissions must be original and not under review elsewhere.</li>
+            <li>Each paper is peer reviewed by the track Program Committee, following the scientific standards of the main conference.</li>
+            <li>All authors must address the ethics of their research. Studies involving human participants or clinical data must report ethics committee or IRB approval (or exemption) and informed-consent arrangements, and comply with privacy and data-protection rules.</li>
+            <li>Accepted camera-ready papers are expected to appear in the CBMS 2027 proceedings published by IEEE.</li>
+            <li>CBMS 2027 is in person only: at least one author of each accepted paper must register and present at the symposium in Rome.</li>
+          </ul>
+        </div>
+        <div class="howto reveal">
+          <h3>Submitting in three steps</h3>
+          <ol class="steps">
+            <li><span>Prepare your paper following the <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener">CBMS 2027 author guidelines</a> and the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank" rel="noopener">IEEE conference template</a>.</span></li>
+            <li><span>Open the official CBMS 2027 submission system.</span></li>
+            <li><span>Select the Special Track <b>“Artificial Intelligence for Oral Health”</b>.</span></li>
+          </ol>
+          <div class="status">
+            <span class="pulse" aria-hidden="true"></span>
+            <span><b>Submission system not open yet.</b> The link will be published on the official <a href="https://2027.cbms-conference.org/copia-di-journal-special-issue" target="_blank" rel="noopener">CBMS 2027 Submissions page</a> and on this website.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section id="journal">
+    <div class="wrap">
+      <div class="journal reveal">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v13"/></svg>
+        </div>
+        <div>
+          <span class="pill b">Provisional</span>
+          <h3>Journal follow-up</h3>
+          <p>The organizers are exploring a journal special issue where authors of selected papers from this track would be invited to submit extended versions. <b>This is provisional</b>: no agreement with a journal is in place yet. Details will be announced on this page once an agreement is confirmed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORGANIZERS ============ -->
+  <section id="organizers">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">04 · Organizers</div>
+        <div>
+          <h2>Organizing <em>team</em></h2>
+          <p class="lead">Clinical dentistry, computer vision and computational biology, from Sapienza University of Rome and the University of Cambridge.</p>
+        </div>
+      </div>
+      <div class="people">
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">PP</div>
+          <div class="name">Piero Papi</div>
+          <div class="role">Oral implantology · Periodontology</div>
+          <div class="aff">Dept. of Oral and Maxillo-Facial Sciences, Sapienza University of Rome, Italy</div>
+          <p>Tenure-track Researcher at Sapienza, where he teaches in postgraduate courses in Oral Implantology and Periodontology, and Adjunct Professor at the University of Zurich since 2022. He received his PhD from Sapienza (2021) with research on systemic conditions and peri-implantitis, and was a visiting scholar at Complutense University of Madrid, UCL Eastman Dental Institute and Harvard School of Dental Medicine. His research focuses on peri-implantitis and peri-implant tissue regeneration. He received an ITI Research Large Grant and the Young Pro Award (2018), and has authored over 70 publications.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">IA</div>
+          <div class="name">Irene Amerini</div>
+          <div class="role">Computer vision · Deep learning</div>
+          <div class="aff">Dept. of Computer, Control and Management Engineering, Sapienza University of Rome, Italy</div>
+          <p>Associate Professor at Sapienza, where she leads the computer vision and multimedia forensics group of the ALCOR Lab. She received her PhD in Computer Engineering, Multimedia and Telecommunication from the University of Florence (2011), where she was later a postdoctoral researcher, and was a visiting researcher at Binghamton University (USA) and Charles Sturt University (Australia). Her research covers computer vision, deep learning, adversarial machine learning and multimedia forensics. She is a member of the IEEE Information Forensics and Security Technical Committee.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">PL</div>
+          <div class="name">Pietro Liò</div>
+          <div class="role">AI in medicine · Computational biology</div>
+          <div class="aff">Dept. of Computer Science and Technology, University of Cambridge, UK</div>
+          <p>Full Professor at Cambridge, member of the Artificial Intelligence group and of the Cambridge Centre for AI in Medicine. He holds a PhD in Complex Systems and Non-Linear Dynamics (University of Florence) and a PhD in Theoretical Genetics (University of Pavia). His research develops AI and computational biology models of disease complexity for personalised and precision medicine, focusing on graph neural networks, multimodal data integration and machine learning in medicine. He is a member of Academia Europaea and of ELLIS.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PC ============ -->
+  <section id="pc">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">05 · Committee</div>
+        <div>
+          <h2>Program <em>Committee</em></h2>
+          <p class="lead">The Program Committee brings together expertise in clinical dentistry, medical imaging and computational biology.</p>
+        </div>
+      </div>
+      <ul class="pc reveal">
+        <li><div><b>Simone Agostinelli</b><span>Università Mercatorum</span></div><i>IT</i></li>
+        <li><div><b>Claudio Angione</b><span>Teesside University</span></div><i>UK</i></li>
+        <li><div><b>Federico Bolelli</b><span>University of Modena and Reggio Emilia</span></div><i>IT</i></li>
+        <li><div><b>Guido Caldarelli</b><span>Institute for Complex Systems (ISC-CNR)</span></div><i>IT</i></li>
+        <li><div><b>Francesco D'Aiuto</b><span>Imperial College London</span></div><i>UK</i></li>
+        <li><div><b>Balazs Feher</b><span>Harvard School of Dental Medicine</span></div><i>US</i></li>
+        <li><div><b>Pierre Lahoud</b><span>KU Leuven</span></div><i>BE</i></li>
+        <li><div><b>Andrea Marrella</b><span>Sapienza University of Rome</span></div><i>IT</i></li>
+        <li><div><b>Daniel Palkovics</b><span>Semmelweis University</span></div><i>HU</i></li>
+        <li><div><b>Andrea Pilloni</b><span>Sapienza University of Rome</span></div><i>IT</i></li>
+        <li><div><b>Umberto Romeo</b><span>Sapienza University of Rome</span></div><i>IT</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num">06 · Contact</div>
+        <div>
+          <h2>Publicity Chairs <em>&amp; contact</em></h2>
+          <p class="lead">For questions about the track, please contact the Publicity Chairs. For general questions about CBMS 2027: contact [at] cbms-conference.org</p>
+        </div>
+      </div>
+      <div class="contacts">
+        <div class="contact reveal"><b>Chiara D'Ercoli</b><span>Sapienza University of Rome</span><code>dercoli [at] diag.uniroma1.it</code></div>
+        <div class="contact reveal"><b>Gianmarco Scarano</b><span>Sapienza University of Rome</span><code>gianmarco.scarano [at] uniroma1.it</code></div>
+        <div class="contact reveal"><b>Ludovica Giancotti</b><span>Sapienza University of Rome</span><code>ludovica.giancotti [at] uniroma1.it</code></div>
+        <div class="contact reveal"><b>Marco Pandolfi</b><span>Sapienza University of Rome</span><code>marco.pandolfi [at] uniroma1.it</code></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="ft">Artificial Intelligence for <em>Oral Health</em></div>
+        <p>Special Track at the 40th IEEE International Symposium on Computer-Based Medical Systems · Rome, Italy · 23–25 June 2027</p>
+      </div>
+      <div>
+        <h4>Track</h4>
+        <ul>
+          <li><a href="#cfp">Call for Papers</a></li>
+          <li><a href="#submission">Submission</a></li>
+          <li><a href="#dates">Important dates</a></li>
+          <li><a href="#organizers">Organizers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CBMS 2027</h4>
+        <ul>
+          <li><a href="https://2027.cbms-conference.org/" target="_blank" rel="noopener">Main website ↗</a></li>
+          <li><a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener">Official Call for Papers ↗</a></li>
+          <li><a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank" rel="noopener">IEEE templates ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>This track builds on research funded by the Italian Ministry of University and Research (MUR) under the FIS2 programme, grant FIS-2023-00545 (CUP B53C24009470001).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  // Deadlines are Anywhere on Earth: a date ends at 23:59:59 UTC-12.
+  var endAoE = function (iso) { return new Date(iso + 'T23:59:59-12:00').getTime(); };
+  var now = Date.now();
+  var milestones = [
+    { iso: '2027-01-20', label: 'Paper submission deadline', date: '20 January 2027' },
+    { iso: '2027-03-05', label: 'Notification of acceptance', date: '5 March 2027' },
+    { iso: '2027-03-15', label: 'Camera-ready deadline', date: '15 March 2027' },
+    { iso: '2027-06-23', label: 'Conference opens in Rome', date: '23–25 June 2027' }
+  ];
+  var next = milestones.find(function (m) { return endAoE(m.iso) > now; });
+  var daysEl = document.getElementById('dl-days');
+  if (next) {
+    var days = Math.max(0, Math.ceil((endAoE(next.iso) - now) / 86400000));
+    daysEl.textContent = days;
+    document.getElementById('dl-unit').textContent = days === 1 ? 'day to go' : 'days to go';
+    document.getElementById('dl-label').textContent = next.label;
+    document.getElementById('dl-date').textContent = next.date;
+  } else {
+    daysEl.textContent = '✓';
+    document.getElementById('dl-unit').textContent = 'thank you for joining us';
+    document.getElementById('dl-label').textContent = 'CBMS 2027';
+    document.getElementById('dl-date').textContent = '23–25 June 2027';
+  }
+
+  // Mark past and next items in the timeline and the dates list.
+  var tl = document.querySelectorAll('.timeline li');
+  var marked = false;
+  tl.forEach(function (li) {
+    if (endAoE(li.dataset.date) < now) li.classList.add('past');
+    else if (!marked) { li.classList.add('next'); marked = true; }
+  });
+
+  // Nav: border on scroll, active section highlight.
+  var nav = document.querySelector('nav.site');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  var links = {};
+  document.querySelectorAll('nav.site li a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.values(links).forEach(function (a) { a.classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+          var a = links[e.target.id], ul = a.closest('ul');
+          if (ul.scrollWidth > ul.clientWidth) ul.scrollLeft = a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
