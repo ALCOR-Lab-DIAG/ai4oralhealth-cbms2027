@@ -394,9 +394,13 @@
     .journal { grid-template-columns: 1fr; padding: 32px 28px; gap: 20px; }
     .journal .seal { width: 80px; height: 80px; }
     section { padding-top: 88px; }
-    header.hero { min-height: 0; padding: 56px 0 124px; }
-    .hero-bg img { left: 0; width: 100%; object-fit: cover; object-position: 52% center; -webkit-mask-image: none; mask-image: none; }
-    .hero-veil { background: linear-gradient(180deg, rgba(14,36,35,.86) 0%, rgba(14,36,35,.72) 55%, rgba(14,36,35,.55) 100%); }
+    /* Mobile: the banner becomes an uncropped strip above the title (tooth, scans, Rome),
+       fading into the hero colour; the text sits below it on a plain dark background. */
+    header.hero { --strip: min(63vw, 420px); min-height: 0; padding: calc(var(--strip) - 34px) 0 124px; }
+    .hero-bg img { left: auto; right: 0; top: 0; height: var(--strip); width: auto;
+      -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+              mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    .hero-veil { background: none; }
     .hero-copy { max-width: none; }
     .keycard { grid-template-columns: 1fr; }
     .countdown { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -407,7 +411,6 @@
     nav.site .wrap { height: 60px; gap: 14px; }
     nav.site .brand .bt { display: none; }
     nav.site ul { margin-left: 0; }
-    header.hero { padding-top: 44px; }
     .topics, .pc, .contacts, .methods { grid-template-columns: 1fr; }
     .topic { padding: 26px 22px; }
     .countdown .big b { font-size: 56px; }
