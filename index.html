@@ -29,6 +29,7 @@
     --bronze-soft: #f1e2d1;
     --gold: #d8a774;
     --deep: #173f39;
+    --orb-bg: var(--deep); --orb-fg: var(--on-deep);
     --deep-2: #1f4b44;
     --hero: #0e2423;
     --hero-accent: #9fcabf;
@@ -49,7 +50,7 @@
       --line: #283734; --line-strong: #344541;
       --accent: #8cc0b5; --accent-soft: #1e3431;
       --bronze: #dba878; --bronze-soft: #2c2219; --gold: #dba878;
-      --deep: #0c1615; --deep-2: #14211f;
+      --deep: #0c1615; --deep-2: #14211f; --orb-bg: var(--accent); --orb-fg: var(--paper);
       --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px -12px rgba(0,0,0,.5);
       --shadow-lg: 0 2px 4px rgba(0,0,0,.2), 0 24px 48px -24px rgba(0,0,0,.6);
       color-scheme: dark;
@@ -61,7 +62,7 @@
     --line: #283734; --line-strong: #344541;
     --accent: #8cc0b5; --accent-soft: #1e3431;
     --bronze: #dba878; --bronze-soft: #2c2219; --gold: #dba878;
-    --deep: #0c1615; --deep-2: #14211f;
+    --deep: #0c1615; --deep-2: #14211f; --orb-bg: var(--accent); --orb-fg: var(--paper);
     --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px -12px rgba(0,0,0,.5);
     --shadow-lg: 0 2px 4px rgba(0,0,0,.2), 0 24px 48px -24px rgba(0,0,0,.6);
     color-scheme: dark;
@@ -202,9 +203,9 @@
   /* ---------- timeline ---------- */
   .timeline { padding: 30px 32px 22px; }
   .timeline .fine { margin: 22px 0 0; font-size: 13px; }
-  .timeline ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .timeline ol { list-style: none; margin: 0; padding: 0; display: flex; position: relative; }
   .timeline ol::before { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; height: 1px; background: var(--line-strong); }
-  .timeline li { position: relative; padding-top: 30px; padding-right: 12px; }
+  .timeline li { position: relative; padding-top: 30px; padding-right: 12px; flex: 1 1 0; min-width: 0; }
   .timeline li::before {
     content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%;
     background: var(--surface); border: 1.5px solid var(--line-strong);
@@ -215,6 +216,21 @@
   .timeline li.conf::before { background: var(--bronze); border-color: var(--bronze); }
   .timeline .d { white-space: nowrap; font-family: var(--serif); font-size: 18px; font-weight: 400; line-height: 1.2; }
   .timeline .l { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  /* "Today" marker: a pulsing dot with a flowing dashed track and a spark heading to the next deadline */
+  .timeline li.now { flex-grow: .75; }
+  .timeline li.now::before { background: var(--bronze); border-color: var(--bronze); animation: nowpulse 2.4s ease-out infinite; }
+  .timeline li.now .d { color: var(--bronze); font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; }
+  .timeline li.now::after { content: ""; position: absolute; left: 15px; right: 0; top: 6px; height: 3px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--bronze) 0 6px, transparent 6px 11px); background-size: 22px 3px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+    animation: flow 1s linear infinite; }
+  .timeline .spark { position: absolute; top: 3.5px; left: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 12px 3px color-mix(in srgb, var(--gold) 55%, transparent); animation: travel 2.8s cubic-bezier(.45,0,.55,1) infinite; }
+  .timeline li.now + li.next::before { animation: nextglow 2.8s ease-in-out infinite; }
+  @keyframes nowpulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bronze) 50%, transparent); } 100% { box-shadow: 0 0 0 11px transparent; } }
+  @keyframes flow { to { background-position: 22px 0; } }
+  @keyframes travel { 0% { left: 15px; opacity: 0; } 15%, 80% { opacity: 1; } 100% { left: calc(100% - 4px); opacity: 0; } }
+  @keyframes nextglow { 0%, 70% { box-shadow: 0 0 0 5px var(--accent-soft); } 90% { box-shadow: 0 0 0 9px var(--accent-soft); } 100% { box-shadow: 0 0 0 5px var(--accent-soft); } }
 
   /* ---------- sections ---------- */
   section { padding: 96px 0 0; }
@@ -241,16 +257,41 @@
   .goal .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--bronze-soft); color: var(--bronze); font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
   .goal p { margin: 0; font-size: 14.5px; line-height: 1.55; }
 
-  /* topic cards */
-  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-  .topic { background: var(--surface); padding: 22px 24px; position: relative; transition: background .25s; }
-  .topic:hover { background: color-mix(in srgb, var(--surface) 70%, var(--accent-soft)); }
-  .topic .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 22px; }
-  .topic .ic svg { width: 24px; height: 24px; }
-  .topic .idx { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--bronze); margin-bottom: 8px; }
-  .topic .area { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--bronze); }
-  .topic h4 { font-size: 19px; margin: 0 0 8px; font-weight: 500; }
-  .topic p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.55; }
+  /* topics: circular selector + a single reading panel */
+  .orbit { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; position: relative; margin-top: 8px; }
+  .orbit::before { content: ""; position: absolute; left: 8%; right: 8%; top: 56px; height: 1px; z-index: 0;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 12%, var(--line-strong) 88%, transparent); }
+  .orb { all: unset; box-sizing: border-box; cursor: pointer; position: relative; z-index: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 14px; text-align: center; -webkit-tap-highlight-color: transparent; }
+  .orb .disc { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line); color: var(--accent);
+    transition: background .35s, color .35s, border-color .35s, box-shadow .35s, transform .45s cubic-bezier(.2,.7,.2,1); }
+  .orb .disc .ic { width: 36px; height: 36px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .orb .ring { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+  .orb .ring circle { fill: none; stroke: var(--bronze); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: opacity .3s; }
+  .orb .t { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--muted); max-width: 15ch; transition: color .3s; }
+  .orb:hover .disc { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow-lg); }
+  .orb:hover .disc .ic { transform: scale(1.1) rotate(-5deg); }
+  .orb:hover .t { color: var(--text); }
+  .orb[aria-selected="true"] .disc { background: var(--orb-bg); border-color: var(--orb-bg); color: var(--orb-fg);
+    box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--deep) 80%, transparent); }
+  .orb[aria-selected="true"] .t { color: var(--text); }
+  .orb[aria-selected="true"] .ring circle { opacity: 1; stroke-dashoffset: 0; }
+  .orbit.auto .orb[aria-selected="true"] .ring circle { animation: ring var(--dwell, 7s) linear both; }
+  @keyframes ring { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .orb:focus-visible .disc { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .js .orbit:not(.in) .orb { opacity: 0; }
+  .js .orbit.in .orb { animation: pop .8s cubic-bezier(.3,1.45,.5,1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+  @keyframes pop { from { opacity: 0; transform: scale(.6) translateY(14px); } }
+
+  .tpanels { display: grid; gap: 12px; max-width: 780px; margin: 34px auto 0; }
+  .tpanel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px 32px 26px; text-align: center; }
+  .tpanel .idx { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--bronze); }
+  .tpanel h4 { font-size: 22px; font-weight: 500; margin: 6px 0 8px; }
+  .tpanel p { margin: 0 auto; max-width: 62ch; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+  .js .tpanel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .35s, transform .35s, visibility 0s .35s; }
+  .js .tpanel.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .1s, transform .5s .1s, visibility 0s; }
 
   .methods-panel { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 44px; box-shadow: var(--shadow); }
   .mp-head { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: center; margin-bottom: 32px; }
@@ -368,9 +409,29 @@
   /* reveal */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
   .js .reveal.in { opacity: 1; transform: none; }
+  /* children appear one after another (animation with backwards fill, so hover styles still work afterwards) */
+  .js .stagger:not(.in) > * { opacity: 0; }
+  .js .stagger.in > * { animation: rise .75s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 85ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .js .sec-head .sec-num::after { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.2,.7,.2,1) .35s; }
+  .js .sec-head.in .sec-num::after { transform: none; }
+  .js .sec-head h2 em { display: inline-block; opacity: 0; transform: translateY(.25em); transition: opacity .8s .25s, transform .8s cubic-bezier(.2,.7,.2,1) .25s; }
+  .js .sec-head.in h2 em { opacity: 1; transform: none; }
+  .js .keycard .timeline ol::before { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+  .js .keycard.in .timeline ol::before { transform: none; }
+  .js .keycard:not(.in) .timeline li { opacity: 0; }
+  .js .keycard.in .timeline li { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(.25s + var(--i, 0) * 110ms); }
+  .hero-bg img { translate: 0 var(--py, 0px); transform-origin: 85% 50%; animation: kenburns 2.8s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes kenburns { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+  nav.site .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform: scaleX(var(--p, 0)); transform-origin: left;
+    background: linear-gradient(90deg, var(--accent), var(--gold)); pointer-events: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
+    .js .stagger > *, .js .orbit .orb, .js .keycard .timeline li { opacity: 1 !important; animation: none !important; }
+    .js .sec-head .sec-num::after, .js .sec-head h2 em, .js .keycard .timeline ol::before { opacity: 1; transform: none; transition: none; }
+    .hero-bg img, .timeline li.now::before, .timeline li.now::after, .timeline li.now + li.next::before { animation: none; }
+    .timeline .spark { display: none; }
     .status .pulse { animation: none; }
   }
 
@@ -381,7 +442,6 @@
     .sec-head { grid-template-columns: 1fr; gap: 12px; }
     .sec-num { padding-top: 0; }
     .indent { margin-left: 0; }
-    .topics { grid-template-columns: repeat(2, 1fr); }
     .methods { grid-template-columns: repeat(2, 1fr); }
     .pc { grid-template-columns: repeat(2, 1fr); }
     .contacts { grid-template-columns: repeat(2, 1fr); }
@@ -390,8 +450,19 @@
   @media (max-width: 860px) {
     .about-grid, .sub-split, .clinical, .foot-grid { grid-template-columns: 1fr; gap: 32px; }
     .goals { grid-template-columns: 1fr; }
-    .timeline ol { grid-template-columns: 1fr; gap: 18px; }
+    .orbit { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+    .orbit::before { display: none; }
+    .orb .disc { width: 96px; height: 96px; }
+    .timeline ol { flex-direction: column; gap: 18px; }
+    .timeline li.now::after { left: 6px; right: auto; top: 15px; bottom: -18px; width: 3px; height: auto;
+      background: repeating-linear-gradient(180deg, var(--bronze) 0 6px, transparent 6px 11px); background-size: 3px 22px;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%);
+      animation-name: flowy; }
+    .timeline .spark { left: 3.5px; top: 15px; animation-name: travely; }
+    @keyframes flowy { to { background-position: 0 22px; } }
+    @keyframes travely { 0% { top: 15px; opacity: 0; } 15%, 80% { opacity: 1; } 100% { top: calc(100% + 14px); opacity: 0; } }
     .timeline ol::before { left: 7px; right: auto; top: 7px; bottom: 7px; width: 1px; height: auto; }
+    .js .keycard .timeline ol::before { transform: scaleY(0); transform-origin: top; }
     .timeline li { padding: 0 0 0 34px; }
     .clinical { padding: 36px 28px; }
     section { padding-top: 88px; }
@@ -412,8 +483,13 @@
     nav.site .wrap { height: 60px; gap: 14px; }
     nav.site .brand .bt { display: none; }
     nav.site ul { margin-left: 0; }
-    .topics, .pc, .contacts, .methods { grid-template-columns: 1fr; }
-    .topic { padding: 26px 22px; }
+    .pc, .contacts, .methods { grid-template-columns: 1fr; }
+    .orb .disc { width: 84px; height: 84px; }
+    .orb .disc .ic { width: 30px; height: 30px; }
+    .orb .t { font-size: 12.5px; }
+    .tpanel { padding: 20px 20px 22px; }
+    .tpanel h4 { font-size: 19px; }
+    .tpanel p { font-size: 15px; }
     .countdown .big b { font-size: 56px; }
     .topbar .tb-long { display: none; }
   }
@@ -429,6 +505,7 @@
 </div>
 
 <nav class="site" aria-label="Sections">
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="AI for Oral Health, back to top">
       <span class="mark" aria-hidden="true">
@@ -459,7 +536,7 @@
   </div>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <div class="hero-copy reveal">
+    <div class="hero-copy stagger">
       <span class="eyebrow">Special Track · IEEE CBMS 2027</span>
       <h1>Artificial Intelligence for <em>Oral Health</em></h1>
       <p class="sub">From Dental Imaging to Oral–Systemic Medicine</p>
@@ -516,7 +593,7 @@
           <p class="pull">Periodontitis has bidirectional links with diabetes and cardiovascular disease. Studying them needs models that combine dental, clinical and molecular data.</p>
         </div>
 
-        <div class="goals reveal">
+        <div class="goals stagger">
           <div class="goal"><span class="n">1</span><p>A <b>dedicated venue</b> for the oral-health AI community within CBMS.</p></div>
           <div class="goal"><span class="n">2</span><p><b>Connect dental imaging</b> with medical informatics, computational biology and precision medicine.</p></div>
           <div class="goal"><span class="n">3</span><p>AI that is <b>clinically validated and trustworthy</b> for integrated oral and systemic care.</p></div>
@@ -537,37 +614,63 @@
       </div>
 
       <p class="sub-intro reveal">Organised by clinical area, including but not limited to:</p>
-      <div class="topics reveal">
-        <article class="topic">
-          <span class="idx">01</span>
+      <div class="orbit" role="tablist" aria-label="Topics of interest">
+        <button class="orb" type="button" role="tab" id="tb-1" aria-controls="tp-1" aria-selected="true" style="--i:0">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6c-1.6-1.2-4.6-1.9-6.1.4-1.1 1.8-.4 4.4.4 6.3.7 1.6.7 3.4 1.1 5.2.4 1.6.8 3.2 1.9 3.2 1.2 0 1.2-2.6 1.6-4.1.2-.8.6-1.2 1.1-1.2s.9.4 1.1 1.2c.4 1.5.4 4.1 1.6 4.1 1.1 0 1.5-1.6 1.9-3.2.4-1.8.4-3.6 1.1-5.2.8-1.9 1.5-4.5.4-6.3-1.5-2.3-4.5-1.6-6.1-.4z"/></svg></span>
+          <span class="t">Caries &amp; periodontal disease</span>
+        </button>
+        <button class="orb" type="button" role="tab" id="tb-2" aria-controls="tp-2" aria-selected="false" style="--i:1">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="10.5" cy="10.5" r="1.8"/></svg></span>
+          <span class="t">Oral lesions &amp; oral cancer</span>
+        </button>
+        <button class="orb" type="button" role="tab" id="tb-3" aria-controls="tp-3" aria-selected="false" style="--i:2">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h9l-1.2 4H8.7z"/><path d="M10 7.5h4v10.5l-2 2.5-2-2.5z"/><path d="M9 11h6M9 14h6M9.5 17h5"/></svg></span>
+          <span class="t">Implant &amp; restorative care</span>
+        </button>
+        <button class="orb" type="button" role="tab" id="tb-4" aria-controls="tp-4" aria-selected="false" style="--i:3">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5c5-2.2 13-2.2 18 0"/><rect x="4.6" y="9.6" width="3.2" height="4.4" rx=".8"/><rect x="10.4" y="8.9" width="3.2" height="4.4" rx=".8"/><rect x="16.2" y="9.6" width="3.2" height="4.4" rx=".8"/></svg></span>
+          <span class="t">Orthodontics &amp; craniofacial</span>
+        </button>
+        <button class="orb" type="button" role="tab" id="tb-5" aria-controls="tp-5" aria-selected="false" style="--i:4">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.5-7.5-10.2A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.5C19.5 15.5 12 20 12 20z"/><path d="M7 12h2.3l1.3-2.2 1.8 4.2 1.3-2h3.3"/></svg></span>
+          <span class="t">Oral–systemic disease</span>
+        </button>
+        <button class="orb" type="button" role="tab" id="tb-6" aria-controls="tp-6" aria-selected="false" style="--i:5">
+          <span class="disc"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v8.5A1.5 1.5 0 0 1 19 16h-7.5l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M9 10.3l2 2 4-4"/></svg></span>
+          <span class="t">Clinical decision support</span>
+        </button>
+      </div>
+      <div class="tpanels">
+        <div class="tpanel on" role="tabpanel" id="tp-1" aria-labelledby="tb-1">
+          <span class="idx">01 / 06</span>
           <h4>Caries, periodontal and peri-implant disease</h4>
           <p>Detection, staging and grading of caries, periodontitis and peri-implantitis; radiographic bone-loss assessment; risk prediction and monitoring of disease progression.</p>
-        </article>
-        <article class="topic">
-          <span class="idx">02</span>
+        </div>
+        <div class="tpanel" role="tabpanel" id="tp-2" aria-labelledby="tb-2">
+          <span class="idx">02 / 06</span>
           <h4>Oral lesions and oral cancer</h4>
           <p>Screening and triage of oral potentially malignant disorders and oral cancer from clinical photographs and histopathology; referral support in primary care.</p>
-        </article>
-        <article class="topic">
-          <span class="idx">03</span>
+        </div>
+        <div class="tpanel" role="tabpanel" id="tp-3" aria-labelledby="tb-3">
+          <span class="idx">03 / 06</span>
           <h4>Implant, prosthetic and restorative care</h4>
           <p>Implant planning, generative design of restorations, computer-guided and robotic surgery, and prediction of treatment outcomes and complications.</p>
-        </article>
-        <article class="topic">
-          <span class="idx">04</span>
+        </div>
+        <div class="tpanel" role="tabpanel" id="tp-4" aria-labelledby="tb-4">
+          <span class="idx">04 / 06</span>
           <h4>Orthodontics and craniofacial care</h4>
           <p>Cephalometric and 3D landmark detection, analysis of intraoral scans and craniofacial structures, treatment planning and growth prediction.</p>
-        </article>
-        <article class="topic">
-          <span class="idx">05</span>
+        </div>
+        <div class="tpanel" role="tabpanel" id="tp-5" aria-labelledby="tb-5">
+          <span class="idx">05 / 06</span>
           <h4>Oral and systemic disease</h4>
           <p>Computational models of the links between oral diseases and diabetes, cardiovascular and other systemic conditions; microbiome and multiomics integration; biomarker discovery.</p>
-        </article>
-        <article class="topic">
-          <span class="idx">06</span>
+        </div>
+        <div class="tpanel" role="tabpanel" id="tp-6" aria-labelledby="tb-6">
+          <span class="idx">06 / 06</span>
           <h4>Decision support in dental practice</h4>
           <p>Precision dentistry, teledentistry, digital clinical workflows, automated reporting and patient communication, including language and vision–language models.</p>
-        </article>
+        </div>
       </div>
 
       <div class="methods-panel reveal">
@@ -576,7 +679,7 @@
           <h3>Methods applied to <em>oral health</em></h3>
           <p>Methodological work is welcome when it is motivated by an oral-health problem and evaluated on oral or dental data.</p>
         </div>
-        <div class="methods">
+        <div class="methods stagger">
           <div class="method"><h4>Dental &amp; maxillofacial imaging</h4><p>Detection, segmentation and classification on intraoral, panoramic and cephalometric radiographs, CBCT and intraoral scans.</p></div>
           <div class="method"><h4>Multimodal &amp; longitudinal modelling</h4><p>Fusion of imaging, clinical, microbiome and omics data; disease trajectories, treatment-response modelling and causal inference.</p></div>
           <div class="method"><h4>Foundation models &amp; LLMs</h4><p>Dental foundation models, vision–language models, and language models for clinical text and reporting.</p></div>
@@ -591,7 +694,7 @@
           <h3>Clinical <em>relevance</em></h3>
           <p>Clinical relevance is a core review criterion for this track. Authors are encouraged to:</p>
         </div>
-        <ol>
+        <ol class="stagger">
           <li><span>State the <b>clinical question</b> and where in the oral-care pathway the method would be used: screening, diagnosis, treatment planning or follow-up.</span></li>
           <li><span>Identify the <b>intended users</b>: general dentists, specialists, hygienists, physicians or patients.</span></li>
           <li><span>Describe the <b>reference standard</b> and how the ground truth was established by clinicians.</span></li>
@@ -616,9 +719,9 @@
       <div class="sub-split">
         <div class="reveal">
           <h3 class="sub-h" style="margin-top:0">Review and publication</h3>
-          <ul class="checks">
+          <ul class="checks stagger">
             <li>Submissions must be original and not under review elsewhere.</li>
-            <li>Each paper is peer reviewed by the track Program Committee, following the scientific standards of the main conference.</li>
+            <li>Each paper is peer reviewed by the track Program Committee, following the scientific standards of the main conference. Final decisions are subject to oversight by the CBMS 2027 Program and General Chairs.</li>
             <li>All authors must address the ethics of their research. Studies involving human participants or clinical data must report ethics committee or IRB approval (or exemption) and informed-consent arrangements, and comply with privacy and data-protection rules.</li>
             <li>Accepted camera-ready papers are expected to appear in the CBMS 2027 proceedings published by IEEE.</li>
             <li>CBMS 2027 is in person only: at least one author of each accepted paper must register and present at the symposium in Rome.</li>
@@ -626,7 +729,7 @@
         </div>
         <div class="howto reveal">
           <h3>Submitting in three steps</h3>
-          <ol class="steps">
+          <ol class="steps stagger">
             <li><span>Prepare your paper following the <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener">CBMS 2027 author guidelines</a> and the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank" rel="noopener">IEEE conference template</a>.</span></li>
             <li><span>Open the official CBMS 2027 submission system.</span></li>
             <li><span>Select the Special Track <b>“Artificial Intelligence for Oral Health”</b>.</span></li>
@@ -701,7 +804,7 @@
           <p class="lead">The Program Committee brings together expertise in clinical dentistry, medical imaging and computational biology.</p>
         </div>
       </div>
-      <ul class="pc reveal">
+      <ul class="pc stagger">
         <li><div><b>Simone Agostinelli</b><span>Università Mercatorum</span></div><i>IT</i></li>
         <li><div><b>Claudio Angione</b><span>Teesside University</span></div><i>UK</i></li>
         <li><div><b>Federico Bolelli</b><span>University of Modena and Reggio Emilia</span></div><i>IT</i></li>
@@ -727,11 +830,11 @@
           <p class="lead">For questions about the track, please contact the Publicity Chairs. For general questions about CBMS 2027: contact [at] cbms-conference.org</p>
         </div>
       </div>
-      <div class="contacts">
-        <div class="contact reveal"><b>Chiara D'Ercoli</b><span>Sapienza University of Rome</span><code>dercoli [at] diag.uniroma1.it</code></div>
-        <div class="contact reveal"><b>Gianmarco Scarano</b><span>Sapienza University of Rome</span><code>gianmarco.scarano [at] uniroma1.it</code></div>
-        <div class="contact reveal"><b>Ludovica Giancotti</b><span>Sapienza University of Rome</span><code>ludovica.giancotti [at] uniroma1.it</code></div>
-        <div class="contact reveal"><b>Marco Pandolfi</b><span>Sapienza University of Rome</span><code>marco.pandolfi [at] uniroma1.it</code></div>
+      <div class="contacts stagger">
+        <div class="contact"><b>Chiara D'Ercoli</b><span>Sapienza University of Rome</span><code>dercoli [at] diag.uniroma1.it</code></div>
+        <div class="contact"><b>Gianmarco Scarano</b><span>Sapienza University of Rome</span><code>gianmarco.scarano [at] uniroma1.it</code></div>
+        <div class="contact"><b>Ludovica Giancotti</b><span>Sapienza University of Rome</span><code>ludovica.giancotti [at] uniroma1.it</code></div>
+        <div class="contact"><b>Marco Pandolfi</b><span>Sapienza University of Rome</span><code>marco.pandolfi [at] uniroma1.it</code></div>
       </div>
     </div>
   </section>
@@ -797,13 +900,96 @@
     document.getElementById('dl-date').textContent = '23–25 June 2027';
   }
 
-  // Mark past and next items in the timeline and the dates list.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Countdown counts up when the page opens.
+  if (next && !reduce) {
+    var target = +daysEl.textContent, t0 = null;
+    daysEl.textContent = '0';
+    var tick = function (t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1400);
+      daysEl.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    setTimeout(function () { requestAnimationFrame(tick); }, 350);
+    setTimeout(function () { daysEl.textContent = target; }, 2600); // safety net if frames are throttled
+  }
+
+  // Mark past and next items in the timeline, and insert a "Today" marker before the next one.
   var tl = document.querySelectorAll('.timeline li');
   var marked = false;
   tl.forEach(function (li) {
     if (endAoE(li.dataset.date) < now) li.classList.add('past');
-    else if (!marked) { li.classList.add('next'); marked = true; }
+    else if (!marked) {
+      li.classList.add('next'); marked = true;
+      var today = document.createElement('li');
+      today.className = 'now';
+      today.innerHTML = '<span class="spark" aria-hidden="true"></span><div class="d">Today</div><div class="l"></div>';
+      today.querySelector('.l').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      li.parentNode.insertBefore(today, li);
+    }
   });
+  document.querySelectorAll('.timeline li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+
+  // Topics: circular selector with one reading panel; rotates on its own until the reader interacts.
+  var orbit = document.querySelector('.orbit');
+  if (orbit) {
+    var orbs = [].slice.call(orbit.querySelectorAll('.orb'));
+    var panels = orbs.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+    var cur = 0, timer = null, stopped = reduce, hovering = false, inView = false, DWELL = 7000;
+    orbit.style.setProperty('--dwell', DWELL + 'ms');
+    var schedule = function () {
+      clearTimeout(timer);
+      orbit.classList.remove('auto');
+      if (stopped || hovering || !inView) return;
+      void orbit.offsetWidth; orbit.classList.add('auto');
+      timer = setTimeout(function () { select(cur + 1); }, DWELL);
+    };
+    var select = function (i, user) {
+      cur = (i + orbs.length) % orbs.length;
+      orbs.forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === cur ? 'true' : 'false');
+        b.tabIndex = k === cur ? 0 : -1;
+        panels[k].classList.toggle('on', k === cur);
+      });
+      if (user) stopped = true;
+      schedule();
+    };
+    orbs.forEach(function (b, k) { b.addEventListener('click', function () { select(k, true); }); });
+    orbit.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (e.key === 'Home') d = -cur; if (e.key === 'End') d = orbs.length - 1 - cur;
+      if (d === undefined) return;
+      e.preventDefault(); select(cur + d, true); orbs[cur].focus();
+    });
+    [orbit, document.querySelector('.tpanels')].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+      el.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.4 }).observe(orbit);
+    }
+    select(0);
+  }
+
+  // Stagger index for children that appear one after another.
+  document.querySelectorAll('.stagger').forEach(function (el) {
+    [].forEach.call(el.children, function (c, i) { c.style.setProperty('--i', i); });
+  });
+
+  // Scroll progress bar and a gentle parallax on the banner.
+  var bar = document.querySelector('nav.site .progress');
+  var heroImg = document.querySelector('.hero-bg img');
+  var ticking = false;
+  var onFrame = function () {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+    if (heroImg && !reduce && scrollY < innerHeight * 1.2) heroImg.style.setProperty('--py', (scrollY * 0.22).toFixed(1) + 'px');
+  };
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+  onFrame();
 
   // Nav: border on scroll, active section highlight.
   var nav = document.querySelector('nav.site');
@@ -828,9 +1014,9 @@
     var rev = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+    document.querySelectorAll('.reveal, .stagger, .orbit').forEach(function (el) { rev.observe(el); });
   } else {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.reveal, .stagger, .orbit').forEach(function (el) { el.classList.add('in'); });
   }
 })();
 </script>
