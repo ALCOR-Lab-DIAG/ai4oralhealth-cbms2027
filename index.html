@@ -336,6 +336,16 @@
   }
   .howto { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; align-self: start; }
   .howto h3 { font-size: 24px; font-weight: 400; margin-bottom: 18px; }
+  .dl-box { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 26px; padding: 18px 20px;
+    background: var(--accent-soft); border-radius: 16px; border-left: 3px solid var(--accent); }
+  .dl-box .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); color: var(--accent); }
+  .dl-box .ico svg { width: 22px; height: 22px; }
+  .dl-box .k { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  .dl-box strong { display: block; font-family: var(--serif); font-variation-settings: "opsz" 144; font-size: 28px; font-weight: 400; line-height: 1.2; color: var(--text); }
+  .dl-box .aoe { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 640px) { .howto { padding: 24px 20px; } .dl-box .ico { display: none; } }
+  .dl-box .side { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  .dl-box .side b { color: var(--text); font-weight: 600; }
   .steps { list-style: none; margin: 0 0 24px; padding: 0; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 8px 0; font-size: 15.5px; }
   .steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--deep); color: var(--on-deep); font-size: 13px; font-weight: 700; margin-top: 1px; }
@@ -728,6 +738,15 @@
           </ul>
         </div>
         <div class="howto reveal">
+          <div class="dl-box">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></span>
+            <div>
+              <span class="k">Paper submission deadline</span>
+              <strong>20 January 2027</strong>
+              <span class="aoe">23:59 Anywhere on Earth (AoE)</span>
+              <span class="side">Notification <b>5 Mar 2027</b> · Camera-ready <b>15 Mar 2027</b></span>
+            </div>
+          </div>
           <h3>Submitting in three steps</h3>
           <ol class="steps stagger">
             <li><span>Prepare your paper following the <a href="https://2027.cbms-conference.org/call-for-papers" target="_blank" rel="noopener">CBMS 2027 author guidelines</a> and the <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank" rel="noopener">IEEE conference template</a>.</span></li>
@@ -807,7 +826,6 @@
       <ul class="pc stagger">
         <li><div><b>Simone Agostinelli</b><span>Università Mercatorum</span></div><i>IT</i></li>
         <li><div><b>Claudio Angione</b><span>Teesside University</span></div><i>UK</i></li>
-        <li><div><b>Federico Bolelli</b><span>University of Modena and Reggio Emilia</span></div><i>IT</i></li>
         <li><div><b>Guido Caldarelli</b><span>Institute for Complex Systems (ISC-CNR)</span></div><i>IT</i></li>
         <li><div><b>Francesco D'Aiuto</b><span>Imperial College London</span></div><i>UK</i></li>
         <li><div><b>Balazs Feher</b><span>Harvard School of Dental Medicine</span></div><i>US</i></li>
